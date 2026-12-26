@@ -1,0 +1,29 @@
+<!-- @dsCard group="Colors" viewport="700x170" name="Semantic tokens" subtitle="Functional roles: surfaces, text, primary and states" -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../styles.css">
+<style>
+  body { margin: 0; font-family: var(--font-sans); background: var(--background); padding: 14px; }
+  .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+  .tok { display: flex; align-items: center; gap: 11px; }
+  .chip { width: 34px; height: 34px; border-radius: var(--radius-sm); flex-shrink: 0; border: 1px solid rgba(0,0,0,0.08); }
+  .name { font-size: 13px; font-weight: 600; color: var(--text); }
+  .hex { font-size: 11px; color: var(--text-subtle); }
+</style>
+</head>
+<body>
+  <div class="grid" id="grid"></div>
+  <script>
+    const toks = [
+      ['Background','#FFFFFF'],['Surface','#F7F5FA'],['Border','#ECE9F0'],['Text','#17171F'],
+      ['Text on-dark','#FFFFFF'],['Primary','#E346FF'],['Success','#17B877'],['Warning','#F0A81E'],
+      ['Danger','#FB3A57'],['Link','#9A17B0'],['Text muted','#6A6474'],['Primary strong','#C41FE0']
+    ];
+    document.getElementById('grid').innerHTML = toks.map(([n,h]) =>
+      `<div class="tok"><div class="chip" style="background:${h}"></div><div><div class="name">${n}</div><div class="hex">${h}</div></div></div>`
+    ).join('');
+  </script>
+</body>
+</html>

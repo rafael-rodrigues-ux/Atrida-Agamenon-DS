@@ -1,0 +1,21 @@
+<!-- @dsCard group="Brand" viewport="700x200" name="Logo" subtitle="Primary lockup on light & dark; symbol-only mark" -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../styles.css">
+<style>
+  body { margin: 0; font-family: var(--font-sans); background: var(--background); display: grid; grid-template-columns: 2fr 2fr 1fr; }
+  .cell { display: flex; align-items: center; justify-content: center; padding: 24px; min-height: 170px; }
+  .light { background: var(--background); }
+  .dark { background: var(--ink); }
+  .surface { background: var(--surface); border-left: 1px solid var(--border); }
+  img { max-width: 100%; height: auto; display: block; }
+</style>
+</head>
+<body>
+  <div class="cell light"><img src="../assets/atrida-logo.png" alt="atrida digital" style="max-height:56px"></div>
+  <div class="cell dark"><img src="../assets/atrida-logo-light.png" alt="atrida digital" style="max-height:56px"></div>
+  <div class="cell surface"><img src="../assets/atrida-mark.png" alt="atrida mark" style="max-height:88px"></div>
+</body>
+</html>

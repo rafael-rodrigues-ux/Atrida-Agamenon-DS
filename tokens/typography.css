@@ -1,0 +1,43 @@
+/* Typography — Atrida runs on a SINGLE family: Hanken Grotesk.
+   Display, headings, body and labels are all Hanken at different
+   weights / tracking. No secondary or monospace face. */
+@import url("https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800&display=swap");
+
+:root {
+  /* Families */
+  --font-sans: "Hanken Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: var(--font-sans);
+
+  /* Weights */
+  --fw-regular: 400;
+  --fw-medium: 500;
+  --fw-semibold: 600;
+  --fw-bold: 700;
+  --fw-black: 800;
+
+  /* Type scale (px) */
+  --fs-display: 52px;   /* hero / display */
+  --fs-h1: 44px;
+  --fs-h2: 30px;
+  --fs-h3: 24px;
+  --fs-title: 20px;     /* card / swatch titles */
+  --fs-body-lg: 17px;
+  --fs-body: 16px;      /* default running text */
+  --fs-body-sm: 14px;
+  --fs-caption: 13px;
+  --fs-label: 12px;     /* uppercase tracked labels */
+  --fs-micro: 10px;
+
+  /* Line heights */
+  --lh-tight: 1.02;
+  --lh-heading: 1.1;
+  --lh-body: 1.6;
+  --lh-label: 1.7;
+
+  /* Letter spacing */
+  --tracking-display: -0.03em;
+  --tracking-heading: -0.02em;
+  --tracking-tight: -0.01em;
+  --tracking-normal: 0;
+  --tracking-label: 0.1em;   /* uppercase eyebrows / spec labels */
+}

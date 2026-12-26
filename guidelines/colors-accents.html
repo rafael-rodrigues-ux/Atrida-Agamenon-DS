@@ -1,0 +1,29 @@
+<!-- @dsCard group="Colors" viewport="700x140" name="Accents" subtitle="Expressive highlights & chart colors" -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../styles.css">
+<style>
+  body { margin: 0; font-family: var(--font-sans); background: var(--background); padding: 14px; }
+  .grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 10px; }
+  .card { border: 1px solid var(--border); border-radius: var(--radius-md); overflow: hidden; }
+  .bar { height: 64px; }
+  .meta { padding: 9px 11px; }
+  .name { font-size: 13px; font-weight: 600; color: var(--text); }
+  .hex { font-size: 11px; color: var(--text-subtle); }
+</style>
+</head>
+<body>
+  <div class="grid" id="grid"></div>
+  <script>
+    const acc = [
+      ['Chartreuse','#C8DE00'],['Rose','#E63462'],['Iris','#5E50E2'],
+      ['Ember','#FF6E31'],['Emerald','#35C24A'],['Cyan','#50D8E2']
+    ];
+    document.getElementById('grid').innerHTML = acc.map(([n,h]) =>
+      `<div class="card"><div class="bar" style="background:${h}"></div><div class="meta"><div class="name">${n}</div><div class="hex">${h}</div></div></div>`
+    ).join('');
+  </script>
+</body>
+</html>

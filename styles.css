@@ -1,0 +1,5 @@
+/* Atrida Design System — global entry point.
+   Consumers link THIS file. Keep it as @import lines only. */
+@import "./tokens/typography.css";
+@import "./tokens/colors.css";
+@import "./tokens/effects.css";

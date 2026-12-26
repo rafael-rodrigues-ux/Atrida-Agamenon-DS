@@ -1,0 +1,28 @@
+<!-- @dsCard group="Colors" viewport="700x150" name="Neutrals" subtitle="Text, surfaces and borders — cool-tinted grays" -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../styles.css">
+<style>
+  body { margin: 0; font-family: var(--font-sans); background: var(--background); }
+  .row { display: grid; grid-template-columns: repeat(10, 1fr); border: 1px solid var(--border); border-radius: 2px; overflow: hidden; }
+  .sw { height: 108px; display: flex; flex-direction: column; justify-content: flex-end; padding: 8px 9px; border-right: 1px solid rgba(0,0,0,0.04); }
+  .step { font-size: 10.5px; font-weight: 700; line-height: 1.3; }
+  .hex { font-size: 9.5px; line-height: 1.4; opacity: 0.85; }
+</style>
+</head>
+<body>
+  <div class="row" id="row"></div>
+  <script>
+    const steps = [
+      ['00','#FFFFFF','#B0AAB8'],['50','#F7F5FA','#B0AAB8'],['100','#ECE9F0','#8A8494'],
+      ['200','#D9D4E0','#6A6474'],['300','#B8B2C0','#2A2430'],['400','#918A9C','#FFFFFF'],
+      ['500','#6A6474','#FFFFFF'],['600','#48434F','#FFFFFF'],['700','#2C2833','#C0BAC6'],['900','#17171F','#8A8494']
+    ];
+    document.getElementById('row').innerHTML = steps.map(([s,h,fg]) =>
+      `<div class="sw" style="background:${h};color:${fg}"><div class="step">${s}</div><div class="hex">${h}</div></div>`
+    ).join('');
+  </script>
+</body>
+</html>

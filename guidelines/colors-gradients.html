@@ -1,0 +1,24 @@
+<!-- @dsCard group="Colors" viewport="700x150" name="Gradients" subtitle="Signal, Aurora, Nightfall" -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../styles.css">
+<style>
+  body { margin: 0; font-family: var(--font-sans); background: var(--background); padding: 14px; }
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  .card { border: 1px solid var(--border); border-radius: var(--radius-lg); overflow: hidden; }
+  .bar { height: 92px; }
+  .meta { padding: 10px 13px; }
+  .name { font-size: 13.5px; font-weight: 600; color: var(--text); }
+  .stops { font-size: 10.5px; color: var(--text-subtle); margin-top: 2px; }
+</style>
+</head>
+<body>
+  <div class="grid">
+    <div class="card"><div class="bar" style="background:var(--gradient-signal)"></div><div class="meta"><div class="name">Signal</div><div class="stops">#E346FF → #9A17B0</div></div></div>
+    <div class="card"><div class="bar" style="background:var(--gradient-aurora)"></div><div class="meta"><div class="name">Aurora</div><div class="stops">#E346FF → #7C4DF0</div></div></div>
+    <div class="card"><div class="bar" style="background:var(--gradient-nightfall)"></div><div class="meta"><div class="name">Nightfall</div><div class="stops">#7C4DF0 → #17171F</div></div></div>
+  </div>
+</body>
+</html>

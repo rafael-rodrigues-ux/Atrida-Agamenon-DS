@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{background:#FFFFFF}
+  a{color:#9A17B0}
+  a:hover{color:#C41FE0}
+</style>
+</helmet>
+<div style="min-height:100vh;background:#FFFFFF;font-family:'Hanken Grotesk',sans-serif;color:#17171F;padding:64px 56px 80px">
+
+  <div style="max-width:1120px;margin:0 auto">
+
+    <!-- Header -->
+    <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:32px;flex-wrap:wrap;margin-bottom:56px">
+      <div>
+        <div style="margin-bottom:22px">
+          <img src="assets/atrida-logo.png" alt="atrida digital" style="height:60px;width:auto;display:block">
+        </div>
+        <h1 style="font-size:44px;font-weight:700;color:#17171F;letter-spacing:-0.03em;line-height:1.05;text-wrap:balance">Paleta de cores</h1>
+      </div>
+      <div style="font-size:12px;color:#A29CAC;text-align:right;line-height:1.7">
+        <div>AGÊNCIA DE DESIGN DIGITAL</div>
+        <div>COLOR SYSTEM · v3</div>
+      </div>
+    </div>
+
+    <!-- Core row -->
+    <div style="display:grid;grid-template-columns:1.6fr 1fr 1fr;gap:16px;margin-bottom:16px">
+
+      <!-- Magenta hero -->
+      <div style="border-radius:20px;overflow:hidden;background:#FFFFFF;border:1px solid #ECE9F0">
+        <div style="height:280px;background:#E346FF;position:relative">
+          <div style="position:absolute;top:24px;left:24px;font-size:12px;color:#3A0A45;font-weight:700;letter-spacing:0.08em">PRIMARY</div>
+        </div>
+        <div style="padding:22px 24px">
+          <div style="font-size:20px;font-weight:600;color:#17171F;margin-bottom:14px">Atrida Magenta</div>
+          <div style="display:flex;gap:28px;font-size:12.5px;color:#55505C;line-height:1.8">
+            <div><div style="color:#A29CAC;font-size:10px;letter-spacing:0.06em">HEX</div>#E346FF</div>
+            <div><div style="color:#A29CAC;font-size:10px;letter-spacing:0.06em">RGB</div>227 · 70 · 255</div>
+            <div><div style="color:#A29CAC;font-size:10px;letter-spacing:0.06em">CMYK</div>11 · 73 · 0 · 0</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Ink -->
+      <div style="border-radius:20px;overflow:hidden;background:#FFFFFF;border:1px solid #ECE9F0">
+        <div style="height:280px;background:#17171F;position:relative">
+          <div style="position:absolute;top:24px;left:24px;font-size:12px;color:#8A8494;font-weight:700;letter-spacing:0.08em">INK</div>
+        </div>
+        <div style="padding:22px 24px">
+          <div style="font-size:20px;font-weight:600;color:#17171F;margin-bottom:14px">Ink Black</div>
+          <div style="font-size:12.5px;color:#55505C;line-height:1.8">
+            <div style="color:#A29CAC;font-size:10px;letter-spacing:0.06em">HEX</div>#17171F
+          </div>
+        </div>
+      </div>
+
+      <!-- Porcelain -->
+      <div style="border-radius:20px;overflow:hidden;background:#FFFFFF;border:1px solid #ECE9F0">
+        <div style="height:280px;background:#F7F5FA;position:relative;border-bottom:1px solid #ECE9F0">
+          <div style="position:absolute;top:24px;left:24px;font-size:12px;color:#B0AAB8;font-weight:700;letter-spacing:0.08em">SURFACE</div>
+        </div>
+        <div style="padding:22px 24px">
+          <div style="font-size:20px;font-weight:600;color:#17171F;margin-bottom:14px">Porcelain</div>
+          <div style="font-size:12.5px;color:#55505C;line-height:1.8">
+            <div style="color:#A29CAC;font-size:10px;letter-spacing:0.06em">HEX</div>#F7F5FA
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Magenta scale -->
+    <div style="margin:40px 0 12px;font-size:12px;color:#A29CAC;letter-spacing:0.1em">MAGENTA SCALE · 700 é o tom acessível para texto e links sobre branco</div>
+    <div style="display:grid;grid-template-columns:repeat(9,1fr);border-radius:16px;overflow:hidden;margin-bottom:32px;border:1px solid #ECE9F0">
+      <sc-for list="{{ scale }}" as="s" hint-placeholder-count="9">
+        <div style="height:100px;background:{{ s.hex }};display:flex;align-items:flex-end;padding:10px">
+          <div style="font-size:10.5px;color:{{ s.fg }};line-height:1.4">
+            <div style="font-weight:700">{{ s.step }}</div>
+            <div>{{ s.hex }}</div>
+          </div>
+        </div>
+      </sc-for>
+    </div>
+
+    <!-- Accents -->
+    <div style="margin:8px 0 12px;font-size:12px;color:#A29CAC;letter-spacing:0.1em">ACCENTS · destaques e gráficos</div>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:32px">
+      <sc-for list="{{ accents }}" as="a" hint-placeholder-count="3">
+        <div style="border-radius:16px;overflow:hidden;background:#FFFFFF;border:1px solid #ECE9F0">
+          <div style="height:120px;background:{{ a.hex }}"></div>
+          <div style="padding:16px 18px;display:flex;align-items:center;justify-content:space-between">
+            <div style="font-size:15px;font-weight:600;color:#17171F">{{ a.name }}</div>
+            <div style="font-size:12px;color:#8A8494">{{ a.hex }}</div>
+          </div>
+        </div>
+      </sc-for>
+    </div>
+
+    <!-- Neutral scale -->
+    <div style="margin:8px 0 12px;font-size:12px;color:#A29CAC;letter-spacing:0.1em">NEUTRAL SCALE · texto, superfícies e bordas</div>
+    <div style="display:grid;grid-template-columns:repeat(10,1fr);border-radius:16px;overflow:hidden;margin-bottom:32px;border:1px solid #ECE9F0">
+      <sc-for list="{{ neutrals }}" as="n" hint-placeholder-count="10">
+        <div style="height:100px;background:{{ n.hex }};display:flex;align-items:flex-end;padding:10px;border-right:1px solid rgba(0,0,0,0.04)">
+          <div style="font-size:10px;color:{{ n.fg }};line-height:1.4">
+            <div style="font-weight:700">{{ n.step }}</div>
+            <div>{{ n.hex }}</div>
+          </div>
+        </div>
+      </sc-for>
+    </div>
+
+    <!-- Semantic tokens -->
+    <div style="margin:8px 0 12px;font-size:12px;color:#A29CAC;letter-spacing:0.1em">SEMANTIC TOKENS · aplicação funcional</div>
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:32px">
+      <sc-for list="{{ tokens }}" as="t" hint-placeholder-count="8">
+        <div style="border-radius:14px;background:#FFFFFF;border:1px solid #ECE9F0;padding:16px 16px 14px;display:flex;align-items:center;gap:13px">
+          <div style="width:38px;height:38px;border-radius:9px;flex-shrink:0;background:{{ t.hex }};border:1px solid rgba(0,0,0,0.08)"></div>
+          <div style="min-width:0">
+            <div style="font-size:13.5px;font-weight:600;color:#17171F;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ t.name }}</div>
+            <div style="font-size:11px;color:#8A8494">{{ t.hex }}</div>
+          </div>
+        </div>
+      </sc-for>
+    </div>
+
+    <!-- State scales -->
+    <div style="margin:8px 0 12px;font-size:12px;color:#A29CAC;letter-spacing:0.1em">STATE SCALES · tints & shades de Success, Warning e Danger</div>
+    <div style="display:flex;flex-direction:column;gap:16px;margin-bottom:44px">
+      <sc-for list="{{ stateScales }}" as="row" hint-placeholder-count="3">
+        <div>
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:7px">
+            <div style="font-size:13.5px;font-weight:600;color:#17171F">{{ row.name }}</div>
+            <div style="font-size:11.5px;color:#8A8494;letter-spacing:0.02em">{{ row.hex }}</div>
+          </div>
+          <div style="display:grid;grid-template-columns:repeat(9,1fr);border-radius:12px;overflow:hidden;border:1px solid #ECE9F0">
+            <sc-for list="{{ row.steps }}" as="s" hint-placeholder-count="9">
+              <div style="height:66px;background:{{ s.hex }};display:flex;align-items:flex-end;padding:8px 9px;border-right:1px solid rgba(0,0,0,0.04)">
+                <div style="font-size:9.5px;color:{{ s.fg }};line-height:1.35">
+                  <div style="font-weight:700">{{ s.step }}</div>
+                  <div>{{ s.hex }}</div>
+                </div>
+              </div>
+            </sc-for>
+          </div>
+        </div>
+      </sc-for>
+    </div>
+
+    <!-- Gradients -->
+    <div style="margin:8px 0 12px;font-size:12px;color:#A29CAC;letter-spacing:0.1em">GRADIENTS · fundos e destaques expressivos</div>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:44px">
+      <sc-for list="{{ gradients }}" as="g" hint-placeholder-count="3">
+        <div style="border-radius:16px;overflow:hidden;background:#FFFFFF;border:1px solid #ECE9F0">
+          <div style="height:120px;background:{{ g.css }}"></div>
+          <div style="padding:15px 18px">
+            <div style="font-size:14px;font-weight:600;color:#17171F">{{ g.name }}</div>
+            <div style="font-size:10.5px;color:#8A8494;margin-top:3px">{{ g.stops }}</div>
+          </div>
+        </div>
+      </sc-for>
+    </div>
+
+    <!-- APPLICATIONS -->
+    <div style="height:1px;background:#ECE9F0;margin-bottom:44px"></div>
+    <h2 style="font-size:30px;font-weight:700;color:#17171F;letter-spacing:-0.02em;margin-bottom:6px">Aplicações</h2>
+    <div style="font-size:15px;color:#6A6474;margin-bottom:32px">Como o sistema vive em papelaria, produto digital e redes sociais.</div>
+
+    <!-- Stationery -->
+    <div style="font-size:12px;color:#A29CAC;letter-spacing:0.1em;margin-bottom:14px">01 · PAPELARIA</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px">
+      <!-- Business card front -->
+      <div style="border-radius:16px;overflow:hidden;aspect-ratio:1.75/1;background:#17171F;position:relative;display:flex;flex-direction:column;justify-content:space-between;padding:32px 34px">
+        <div style="position:absolute;top:-40px;right:-40px;width:200px;height:200px;border-radius:50%;background:radial-gradient(circle,#E346FF 0%,#9A17B0 100%);opacity:0.92"></div>
+        <div style="position:relative">
+          <img src="assets/atrida-logo-light.png" alt="atrida digital" style="height:32px;width:auto;display:block">
+        </div>
+        <div style="position:relative">
+          <div style="font-size:15px;font-weight:600;color:#F4EFF7">Marina Alves</div>
+          <div style="font-size:12.5px;color:#A8A2AE">Diretora de Criação</div>
+        </div>
+      </div>
+      <!-- Business card back -->
+      <div style="border-radius:16px;overflow:hidden;aspect-ratio:1.75/1;background:#E346FF;position:relative;display:flex;flex-direction:column;justify-content:space-between;padding:32px 34px">
+        <div style="font-size:11px;color:#3A0A45;line-height:1.9">
+          <div>marina@atrida.digital</div>
+          <div>+55 11 9 8888 0000</div>
+          <div>atrida.digital</div>
+        </div>
+        <div style="font-size:26px;font-weight:700;color:#3A0A45;letter-spacing:-0.02em;line-height:1.05">Design digital<br>com impacto.</div>
+      </div>
+    </div>
+    <!-- Letterhead -->
+    <div style="border-radius:16px;overflow:hidden;background:#FFFFFF;border:1px solid #ECE9F0;padding:34px 38px;margin-bottom:44px;min-height:180px;display:flex;flex-direction:column;justify-content:space-between">
+      <div style="display:flex;align-items:center;justify-content:space-between">
+        <img src="assets/atrida-logo.png" alt="atrida digital" style="height:38px;width:auto;display:block">
+        <div style="font-size:10.5px;color:#A29CAC;text-align:right;line-height:1.7">SÃO PAULO · BR<br>atrida.digital</div>
+      </div>
+      <div style="height:4px;width:64px;background:#E346FF;border-radius:4px"></div>
+      <div style="font-size:11px;color:#B0AAB8">TIMBRADO · A4</div>
+    </div>
+
+    <!-- Website (white) -->
+    <div style="font-size:12px;color:#A29CAC;letter-spacing:0.1em;margin-bottom:14px">02 · SITE · fundo branco</div>
+    <div style="border-radius:16px 16px 0 0;overflow:hidden;border:1px solid #ECE9F0;border-bottom:none;background:#F7F5FA">
+      <div style="display:flex;align-items:center;gap:8px;padding:13px 18px;border-bottom:1px solid #ECE9F0">
+        <div style="width:11px;height:11px;border-radius:50%;background:#D9D4E0"></div>
+        <div style="width:11px;height:11px;border-radius:50%;background:#D9D4E0"></div>
+        <div style="width:11px;height:11px;border-radius:50%;background:#D9D4E0"></div>
+        <div style="margin-left:14px;font-size:11px;color:#A29CAC">atrida.digital</div>
+      </div>
+    </div>
+    <div style="border-radius:0 0 16px 16px;overflow:hidden;background:#FFFFFF;border:1px solid #ECE9F0;border-top:none;padding:52px 44px 56px;margin-bottom:44px;position:relative">
+      <div style="position:absolute;top:0;right:0;width:360px;height:360px;background:radial-gradient(circle at 70% 30%,rgba(227,70,255,0.16) 0%,transparent 62%)"></div>
+      <div style="position:relative">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:56px">
+          <img src="assets/atrida-logo.png" alt="atrida digital" style="height:30px;width:auto;display:block">
+          <div style="display:flex;gap:26px;font-size:13.5px;color:#6A6474">
+            <span>Trabalhos</span><span>Sobre</span><span>Contato</span>
+          </div>
+        </div>
+        <div style="font-size:12px;color:#9A17B0;letter-spacing:0.12em;margin-bottom:18px">AGÊNCIA DE DESIGN DIGITAL</div>
+        <div style="font-size:52px;font-weight:700;color:#17171F;letter-spacing:-0.03em;line-height:1.02;max-width:640px;text-wrap:balance;margin-bottom:28px">Criamos marcas que <span style="background:linear-gradient(90deg,#C41FE0,#7C4DF0);-webkit-background-clip:text;background-clip:text;color:transparent">não passam despercebidas</span>.</div>
+        <div style="display:flex;gap:14px">
+          <div style="display:inline-flex;background:#C41FE0;color:#FFFFFF;font-weight:700;font-size:14px;padding:13px 26px;border-radius:100px">Começar projeto</div>
+          <div style="display:inline-flex;border:1.5px solid #D9D4E0;color:#17171F;font-weight:600;font-size:14px;padding:13px 26px;border-radius:100px">Ver cases</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Social -->
+    <div style="font-size:12px;color:#A29CAC;letter-spacing:0.1em;margin-bottom:14px">03 · REDES SOCIAIS</div>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:44px">
+      <!-- Post 1: gradient statement -->
+      <div style="border-radius:16px;overflow:hidden;aspect-ratio:1/1;background:linear-gradient(145deg,#E346FF 0%,#7C4DF0 100%);padding:30px;display:flex;flex-direction:column;justify-content:space-between">
+        <div style="width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,0.22);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:17px;color:#FFFFFF">a</div>
+        <div style="font-size:27px;font-weight:700;color:#FFFFFF;letter-spacing:-0.02em;line-height:1.08">Seu design<br>merece<br>destaque.</div>
+        <div style="font-size:11px;color:rgba(255,255,255,0.82)">@atrida.digital</div>
+      </div>
+      <!-- Post 2: dark quote -->
+      <div style="border-radius:16px;overflow:hidden;aspect-ratio:1/1;background:#17171F;padding:30px;display:flex;flex-direction:column;justify-content:space-between;position:relative">
+        <div style="font-size:60px;font-weight:700;color:#E346FF;line-height:0.6">"</div>
+        <div style="font-size:18px;font-weight:600;color:#F4EFF7;line-height:1.35">O bom design é invisível — mas nunca esquecível.</div>
+        <div style="font-size:11px;color:#A8A2AE">DICA #12 · atrida</div>
+      </div>
+      <!-- Post 3: light announcement -->
+      <div style="border-radius:16px;overflow:hidden;aspect-ratio:1/1;background:#F7F5FA;border:1px solid #ECE9F0;padding:30px;display:flex;flex-direction:column;justify-content:space-between">
+        <div style="display:inline-flex;align-self:flex-start;background:#E346FF;color:#2A0A32;font-size:10px;font-weight:700;letter-spacing:0.08em;padding:6px 12px;border-radius:100px">NOVO CASE</div>
+        <div style="font-size:26px;font-weight:700;color:#17171F;letter-spacing:-0.02em;line-height:1.1">Rebrand completo para a <span style="color:#9A17B0">Nova</span>.</div>
+        <div style="font-size:11px;color:#A29CAC">arraste para ver →</div>
+      </div>
+    </div>
+
+    <!-- Contrast -->
+    <div style="font-size:12px;color:#A29CAC;letter-spacing:0.1em;margin-bottom:14px">CONTRASTE · claro e escuro</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
+      <!-- Dark card -->
+      <div style="border-radius:20px;background:#17171F;padding:38px 34px;display:flex;flex-direction:column;justify-content:space-between;min-height:230px">
+        <div style="font-size:11px;color:#8A8494;letter-spacing:0.1em">ON DARK</div>
+        <div>
+          <div style="font-size:30px;font-weight:700;color:#F4EFF7;letter-spacing:-0.02em;line-height:1.1;margin-bottom:20px">Design digital com <span style="color:#E346FF">impacto</span>.</div>
+          <div style="display:inline-flex;background:#E346FF;color:#F4EFF7;font-weight:700;font-size:14px;padding:12px 22px;border-radius:100px">Fale com a gente</div>
+        </div>
+      </div>
+      <!-- Light card -->
+      <div style="border-radius:20px;background:#F7F5FA;border:1px solid #ECE9F0;padding:38px 34px;display:flex;flex-direction:column;justify-content:space-between;min-height:230px">
+        <div style="font-size:11px;color:#A29CAC;letter-spacing:0.1em">ON LIGHT</div>
+        <div>
+          <div style="font-size:30px;font-weight:700;color:#17171F;letter-spacing:-0.02em;line-height:1.1;margin-bottom:20px">Marcas que <span style="color:#9A17B0">se destacam</span>.</div>
+          <div style="display:inline-flex;border:1.5px solid #17171F;color:#17171F;font-weight:600;font-size:14px;padding:12px 22px;border-radius:100px">Ver portfólio</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TYPOGRAPHY -->
+    <div style="height:1px;background:#ECE9F0;margin:48px 0 44px"></div>
+    <h2 style="font-size:30px;font-weight:700;color:#17171F;letter-spacing:-0.02em;margin-bottom:6px">Tipografia</h2>
+    <div style="font-size:15px;color:#6A6474;margin-bottom:32px">A marca usa uma <strong style="font-weight:600;color:#17171F">única família tipográfica</strong> — a <strong style="font-weight:600;color:#17171F">Hanken Grotesk</strong> — em títulos, texto corrido e legendas, tanto no site quanto nos materiais impressos.</div>
+
+    <div style="border-radius:16px;background:#FFFFFF;border:1px solid #ECE9F0;padding:38px 40px;display:flex;flex-wrap:wrap;gap:48px">
+      <div style="flex:2;min-width:300px;display:flex;flex-direction:column;gap:24px">
+        <div>
+          <div style="font-size:11px;color:#A29CAC;letter-spacing:0.1em;margin-bottom:8px">DISPLAY · BOLD 700 · -3%</div>
+          <div style="font-size:52px;font-weight:700;letter-spacing:-0.03em;line-height:1;color:#17171F">Design com impacto</div>
+        </div>
+        <div>
+          <div style="font-size:11px;color:#A29CAC;letter-spacing:0.1em;margin-bottom:8px">HEADING · SEMIBOLD 600</div>
+          <div style="font-size:28px;font-weight:600;letter-spacing:-0.01em;line-height:1.1;color:#17171F">Marcas que se destacam</div>
+        </div>
+        <div>
+          <div style="font-size:11px;color:#A29CAC;letter-spacing:0.1em;margin-bottom:8px">BODY · REGULAR 400 · 16/1.6</div>
+          <div style="font-size:16px;font-weight:400;line-height:1.6;color:#2C2833;max-width:54ch">Somos uma agência de design digital que transforma marcas em experiências memoráveis — do primeiro rascunho ao lançamento. A Hanken Grotesk mantém a leitura clara em telas e em corpo pequeno impresso.</div>
+        </div>
+      </div>
+      <div style="flex:1;min-width:220px;border-left:1px solid #ECE9F0;padding-left:36px;display:flex;flex-direction:column;gap:26px">
+        <div>
+          <div style="font-size:72px;font-weight:600;line-height:1;letter-spacing:-0.02em;color:#17171F">Ag</div>
+          <div style="font-size:13px;color:#918A9C;margin-top:10px;line-height:1.7">ABCDEFGHIJKLM<br>abcdefghijklm<br>0123456789 · @#%&amp;</div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:7px">
+          <div style="font-weight:400;font-size:17px;color:#17171F">Regular · 400</div>
+          <div style="font-weight:500;font-size:17px;color:#17171F">Medium · 500</div>
+          <div style="font-weight:600;font-size:17px;color:#17171F">Semibold · 600</div>
+          <div style="font-weight:700;font-size:17px;color:#17171F">Bold · 700</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{
+  &quot;$preview&quot;: { &quot;width&quot;: 1232, &quot;height&quot;: 900 },
+  &quot;warningColor&quot;: {
+    &quot;editor&quot;: &quot;color&quot;,
+    &quot;default&quot;: &quot;#F0A81E&quot;,
+    &quot;tsType&quot;: &quot;string&quot;,
+    &quot;section&quot;: &quot;Semantic tokens&quot;,
+    &quot;options&quot;: [&quot;#E8940F&quot;, &quot;#F0A81E&quot;, &quot;#D97706&quot;, &quot;#C77D0A&quot;]
+  },
+  &quot;successColor&quot;: {
+    &quot;editor&quot;: &quot;color&quot;,
+    &quot;default&quot;: &quot;#17B877&quot;,
+    &quot;tsType&quot;: &quot;string&quot;,
+    &quot;section&quot;: &quot;Semantic tokens&quot;,
+    &quot;options&quot;: [&quot;#17B877&quot;, &quot;#12C77E&quot;, &quot;#1F9D6B&quot;, &quot;#0E9F6E&quot;]
+  },
+  &quot;dangerColor&quot;: {
+    &quot;editor&quot;: &quot;color&quot;,
+    &quot;default&quot;: &quot;#FB3A57&quot;,
+    &quot;tsType&quot;: &quot;string&quot;,
+    &quot;section&quot;: &quot;Semantic tokens&quot;,
+    &quot;options&quot;: [&quot;#FB3A57&quot;, &quot;#FF4D5E&quot;, &quot;#F5384F&quot;, &quot;#E5334C&quot;]
+  },
+  &quot;primaryColor&quot;: {
+    &quot;editor&quot;: &quot;color&quot;,
+    &quot;default&quot;: &quot;#E346FF&quot;,
+    &quot;tsType&quot;: &quot;string&quot;,
+    &quot;section&quot;: &quot;Semantic tokens&quot;,
+    &quot;options&quot;: [&quot;#E346FF&quot;, &quot;#D62FF0&quot;, &quot;#C41FE0&quot;]
+  }
+}">
+class Component extends DCLogic {
+  renderVals() {
+    const primary = this.props.primaryColor ?? '#E346FF';
+    const warning = this.props.warningColor ?? '#F0A81E';
+    const success = this.props.successColor ?? '#17B877';
+    const danger = this.props.dangerColor ?? '#FB3A57';
+    const scale = [
+      { step: '50',  hex: '#FBEBFF', fg: '#8A3A96' },
+      { step: '100', hex: '#F7D6FF', fg: '#8A3A96' },
+      { step: '200', hex: '#F0B3FF', fg: '#7A2A86' },
+      { step: '300', hex: '#EC90FF', fg: '#5A1A66' },
+      { step: '400', hex: '#E869FF', fg: '#4A0F56' },
+      { step: '500', hex: '#E346FF', fg: '#3A0A45' },
+      { step: '600', hex: '#C41FE0', fg: '#FFFFFF' },
+      { step: '700', hex: '#9A17B0', fg: '#FFFFFF' },
+      { step: '800', hex: '#5E1868', fg: '#FFFFFF' },
+    ];
+    const accents = [
+      { name: 'Chartreuse', hex: '#C8DE00' },
+      { name: 'Rose',       hex: '#E63462' },
+      { name: 'Iris',       hex: '#5E50E2' },
+      { name: 'Ember',      hex: '#FF6E31' },
+      { name: 'Emerald',    hex: '#35C24A' },
+      { name: 'Cyan',       hex: '#50D8E2' },
+    ];
+    const neutrals = [
+      { step: '00',  hex: '#FFFFFF', fg: '#B0AAB8' },
+      { step: '50',  hex: '#F7F5FA', fg: '#B0AAB8' },
+      { step: '100', hex: '#ECE9F0', fg: '#8A8494' },
+      { step: '200', hex: '#D9D4E0', fg: '#6A6474' },
+      { step: '300', hex: '#B8B2C0', fg: '#2A2430' },
+      { step: '400', hex: '#918A9C', fg: '#FFFFFF' },
+      { step: '500', hex: '#6A6474', fg: '#FFFFFF' },
+      { step: '600', hex: '#48434F', fg: '#FFFFFF' },
+      { step: '700', hex: '#2C2833', fg: '#C0BAC6' },
+      { step: '900', hex: '#17171F', fg: '#8A8494' },
+    ];
+    const tokens = [
+      { name: 'Background',      hex: '#FFFFFF' },
+      { name: 'Surface',        hex: '#F7F5FA' },
+      { name: 'Border',         hex: '#ECE9F0' },
+      { name: 'Text / on-light', hex: '#17171F' },
+      { name: 'Text / on-dark',  hex: '#FFFFFF' },
+      { name: 'Primary / CTA',  hex: primary },
+      { name: 'Success',        hex: success },
+      { name: 'Warning',        hex: warning },
+      { name: 'Danger',         hex: danger },
+    ];
+    const gradients = [
+      { name: 'Signal',   css: 'linear-gradient(135deg,#E346FF 0%,#9A17B0 100%)', stops: '#E346FF → #9A17B0' },
+      { name: 'Aurora',   css: 'linear-gradient(135deg,#E346FF 0%,#7C4DF0 100%)', stops: '#E346FF → #7C4DF0' },
+      { name: 'Nightfall', css: 'linear-gradient(135deg,#7C4DF0 0%,#17171F 100%)', stops: '#7C4DF0 → #17171F' },
+    ];
+    const hx = (h) => { h = h.replace('#',''); return [parseInt(h.slice(0,2),16), parseInt(h.slice(2,4),16), parseInt(h.slice(4,6),16)]; };
+    const toHex = (c) => '#' + c.map((v) => Math.round(Math.max(0,Math.min(255,v))).toString(16).padStart(2,'0')).join('').toUpperCase();
+    const mix = (a, b, t) => a.map((v, i) => v + (b[i] - v) * t);
+    const lum = (c) => { const [r,g,b] = c.map((v) => { v/=255; return v<=0.03928 ? v/12.92 : Math.pow((v+0.055)/1.055, 2.4); }); return 0.2126*r + 0.7152*g + 0.0722*b; };
+    const makeScale = (base) => {
+      const b = hx(base), white = [255,255,255], black = [22,16,24];
+      const defs = [['50',mix(b,white,0.88)],['100',mix(b,white,0.76)],['200',mix(b,white,0.56)],['300',mix(b,white,0.34)],['400',mix(b,white,0.15)],['500',b],['600',mix(b,black,0.22)],['700',mix(b,black,0.44)],['800',mix(b,black,0.64)]];
+      return defs.map(([step, c]) => ({ step, hex: toHex(c), fg: lum(c) > 0.42 ? '#2A2430' : '#FFFFFF' }));
+    };
+    const stateScales = [
+      { name: 'Success', hex: success, steps: makeScale(success) },
+      { name: 'Warning', hex: warning, steps: makeScale(warning) },
+      { name: 'Danger',  hex: danger,  steps: makeScale(danger) },
+    ];
+    return { scale, accents, neutrals, tokens, gradients, stateScales };
+  }
+}
+</script>
+</body>
+</html>
