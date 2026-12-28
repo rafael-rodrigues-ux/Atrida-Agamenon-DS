@@ -1,11 +1,14 @@
 import * as React from "react";
 
-/** Removable chip / filter tag. */
-export interface TagProps {
+/** Chip for filters, categories and "not included" items. */
+export interface TagProps extends React.HTMLAttributes<HTMLSpanElement> {
   children: React.ReactNode;
+  /** Shows a leading × meaning "not included". Takes precedence over `onRemove`. @default false */
+  excluded?: boolean;
   /** When set, renders a remove (×) button. */
   onRemove?: () => void;
-  style?: React.CSSProperties;
+  /** Accessible name of the remove button. @default "Remover" */
+  removeLabel?: string;
 }
 
 export function Tag(props: TagProps): JSX.Element;

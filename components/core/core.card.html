@@ -1,75 +1,36 @@
-<!-- @dsCard group="Components" viewport="700x420" name="Core" subtitle="Button, Badge, Tag, Input, Card, Switch" -->
+<!-- @dsCard group="Components" viewport="1000x1500" name="Core" subtitle="Button, Badge, Tag, Input, Card, Switch" -->
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-BR">
 <head>
 <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agamenon DS: Core</title>
 <link rel="stylesheet" href="../../styles.css">
-<script crossorigin src="https://unpkg.com/react@18/umd/react.development.js"></script>
-<script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
-<script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
-<script src="../../_ds_bundle.js"></script>
 <style>
-  body { margin: 0; font-family: var(--font-sans); background: var(--background); padding: 22px; color: var(--text); }
-  .grp { margin-bottom: 22px; }
-  .cap { font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-subtle); margin-bottom: 10px; }
+  body { margin: 0; font-family: var(--font-sans); }
+  .theme { padding: 32px; background: var(--background); color: var(--text); }
+  .grp { margin: 0 0 32px; }
+  .cap { margin: 0 0 12px; font-size: 13px; font-weight: 600; color: var(--text-muted); }
   .row { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+  .cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; align-items: stretch; }
 </style>
 </head>
 <body>
-  <div id="root"></div>
-  <script type="text/babel">
-    const NS = Object.values(window).find(
-      (v) => v && typeof v === "object" && typeof v.Button === "function" && typeof v.Card === "function"
-    ) || window;
-    const { Button, Badge, Tag, Input, Card, Switch } = NS;
+<div class="theme" data-theme="light">
 
-    function Demo() {
-      const [on, setOn] = React.useState(true);
-      return (
-        <div>
-          <div className="grp">
-            <div className="cap">Buttons</div>
-            <div className="row">
-              <Button variant="primary">Começar projeto</Button>
-              <Button variant="secondary">Ver cases</Button>
-              <Button variant="ghost">Saiba mais</Button>
-              <Button variant="primary" size="sm">Small</Button>
-              <Button variant="primary" disabled>Disabled</Button>
-            </div>
-          </div>
-          <div className="grp">
-            <div className="cap">Badges &amp; Tags</div>
-            <div className="row">
-              <Badge tone="primary">Novo case</Badge>
-              <Badge tone="success" variant="solid">Ativo</Badge>
-              <Badge tone="warning">Rascunho</Badge>
-              <Badge tone="danger" variant="solid">Urgente</Badge>
-              <Tag onRemove={() => {}}>Branding</Tag>
-              <Tag>Web design</Tag>
-            </div>
-          </div>
-          <div className="grp">
-            <div className="cap">Input &amp; Switch</div>
-            <div className="row" style={{ alignItems: "flex-end" }}>
-              <div style={{ width: "240px" }}>
-                <Input label="Email" placeholder="voce@empresa.com" />
-              </div>
-              <Switch checked={on} onChange={setOn} />
-            </div>
-          </div>
-          <div className="grp" style={{ marginBottom: 0 }}>
-            <div className="cap">Card</div>
-            <Card style={{ maxWidth: "320px" }}>
-              <div style={{ fontSize: "18px", fontWeight: 700, marginBottom: "6px" }}>Rebrand completo</div>
-              <div style={{ fontSize: "14px", color: "var(--text-muted)", lineHeight: 1.55 }}>
-                Do primeiro rascunho ao lançamento.
-              </div>
-            </Card>
-          </div>
-        </div>
-      );
-    }
-    ReactDOM.createRoot(document.getElementById("root")).render(<Demo />);
-  </script>
+<section class="grp"><p class="cap">Button</p><div class="row"><a href="#" class="ag-btn ag-btn--primary">Primary</a><button type="button" class="ag-btn ag-btn--secondary">Secondary</button><button type="button" class="ag-btn ag-btn--ghost">Ghost</button><button type="button" class="ag-btn ag-btn--inverse">Inverse</button><button type="button" class="ag-btn ag-btn--primary ag-btn--sm">Small</button><button type="button" class="ag-btn ag-btn--primary ag-btn--lg">Large</button><button type="button" disabled="" class="ag-btn ag-btn--primary">Disabled</button></div></section>
+<section class="grp"><p class="cap">Badge</p><div class="row"><span class="ag-badge ag-badge--neutral">neutral</span><span class="ag-badge ag-badge--primary">primary</span><span class="ag-badge ag-badge--success">success</span><span class="ag-badge ag-badge--warning">warning</span><span class="ag-badge ag-badge--danger">danger</span><span class="ag-badge ag-badge--neutral ag-badge--solid">neutral</span><span class="ag-badge ag-badge--primary ag-badge--solid">primary</span><span class="ag-badge ag-badge--success ag-badge--solid">success</span><span class="ag-badge ag-badge--warning ag-badge--solid">warning</span><span class="ag-badge ag-badge--danger ag-badge--solid">danger</span></div></section>
+<section class="grp"><p class="cap">Tag</p><div class="row"><span class="ag-tag">Branding</span><span class="ag-tag ag-tag--removable">Branding<button type="button" class="ag-tag__remove" aria-label="Remover Branding"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></button></span><span class="ag-tag ag-tag--excluded"><span class="ag-tag__mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></span>Domínio e hospedagem</span></div></section>
+<section class="grp"><p class="cap">Input e Switch</p><div class="cols"><div class="ag-field"><label class="ag-field__label" for="light-a">E-mail</label><input placeholder="voce@empresa.com" id="light-a" class="ag-field__input"/></div><div class="ag-field"><label class="ag-field__label" for="light-b">E-mail</label><input id="light-b" class="ag-field__input" aria-invalid="true" aria-describedby="light-b-error" value="abc"/><span class="ag-field__error" id="light-b-error">E-mail inválido</span></div><div class="row"><button aria-label="Desligado" type="button" role="switch" aria-checked="false" class="ag-switch"></button><button aria-label="Ligado" type="button" role="switch" aria-checked="true" class="ag-switch"></button><button aria-label="Indisponível" type="button" role="switch" aria-checked="false" disabled="" class="ag-switch"></button></div></div></section>
+<section class="grp"><p class="cap">Card</p><div class="cols"><div class="ag-card"><div class="ag-card__body"><h3 class="ag-card__title">Padrão</h3><p>Superfície com borda.</p></div></div><div class="ag-card ag-card--icon"><span class="ag-icon-tile" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"></path></svg></span><div class="ag-card__body"><h3 class="ag-card__title">Com ícone</h3><p>Adicionais e serviços.</p></div></div><div class="ag-card ag-card--featured"><div class="ag-card__body"><h3 class="ag-card__title">Destaque</h3><p>Um por grupo.</p><div class="ag-card__footer">Rodapé</div></div></div></div></section>
+</div>
+<div class="theme" data-theme="dark">
+
+<section class="grp"><p class="cap">Button</p><div class="row"><a href="#" class="ag-btn ag-btn--primary">Primary</a><button type="button" class="ag-btn ag-btn--secondary">Secondary</button><button type="button" class="ag-btn ag-btn--ghost">Ghost</button><button type="button" class="ag-btn ag-btn--inverse">Inverse</button><button type="button" class="ag-btn ag-btn--primary ag-btn--sm">Small</button><button type="button" class="ag-btn ag-btn--primary ag-btn--lg">Large</button><button type="button" disabled="" class="ag-btn ag-btn--primary">Disabled</button></div></section>
+<section class="grp"><p class="cap">Badge</p><div class="row"><span class="ag-badge ag-badge--neutral">neutral</span><span class="ag-badge ag-badge--primary">primary</span><span class="ag-badge ag-badge--success">success</span><span class="ag-badge ag-badge--warning">warning</span><span class="ag-badge ag-badge--danger">danger</span><span class="ag-badge ag-badge--neutral ag-badge--solid">neutral</span><span class="ag-badge ag-badge--primary ag-badge--solid">primary</span><span class="ag-badge ag-badge--success ag-badge--solid">success</span><span class="ag-badge ag-badge--warning ag-badge--solid">warning</span><span class="ag-badge ag-badge--danger ag-badge--solid">danger</span></div></section>
+<section class="grp"><p class="cap">Tag</p><div class="row"><span class="ag-tag">Branding</span><span class="ag-tag ag-tag--removable">Branding<button type="button" class="ag-tag__remove" aria-label="Remover Branding"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></button></span><span class="ag-tag ag-tag--excluded"><span class="ag-tag__mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></span>Domínio e hospedagem</span></div></section>
+<section class="grp"><p class="cap">Input e Switch</p><div class="cols"><div class="ag-field"><label class="ag-field__label" for="dark-a">E-mail</label><input placeholder="voce@empresa.com" id="dark-a" class="ag-field__input"/></div><div class="ag-field"><label class="ag-field__label" for="dark-b">E-mail</label><input id="dark-b" class="ag-field__input" aria-invalid="true" aria-describedby="dark-b-error" value="abc"/><span class="ag-field__error" id="dark-b-error">E-mail inválido</span></div><div class="row"><button aria-label="Desligado" type="button" role="switch" aria-checked="false" class="ag-switch"></button><button aria-label="Ligado" type="button" role="switch" aria-checked="true" class="ag-switch"></button><button aria-label="Indisponível" type="button" role="switch" aria-checked="false" disabled="" class="ag-switch"></button></div></div></section>
+<section class="grp"><p class="cap">Card</p><div class="cols"><div class="ag-card"><div class="ag-card__body"><h3 class="ag-card__title">Padrão</h3><p>Superfície com borda.</p></div></div><div class="ag-card ag-card--icon"><span class="ag-icon-tile" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"></path></svg></span><div class="ag-card__body"><h3 class="ag-card__title">Com ícone</h3><p>Adicionais e serviços.</p></div></div><div class="ag-card ag-card--featured"><div class="ag-card__body"><h3 class="ag-card__title">Destaque</h3><p>Um por grupo.</p><div class="ag-card__footer">Rodapé</div></div></div></div></section>
+</div>
 </body>
 </html>

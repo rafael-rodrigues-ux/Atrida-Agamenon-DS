@@ -1,7 +1,8 @@
-A rounded chip for filters, categories or entered values. Optionally removable.
+A chip for filters, categories or entered values.
 
 ```jsx
-<Tag onRemove={() => drop(id)}>Branding</Tag>
+<Tag onRemove={() => drop(id)} removeLabel="Remover Branding">Branding</Tag>
+<Tag excluded>Domínio e hospedagem</Tag>
 ```
 
-Surface background with a subtle border. Pass `onRemove` to show the × affordance; omit it for a static chip.
+A trailing × removes the item. A leading × (`excluded`) means "not included" and is decorative: the heading above the list must say so in words. Corners use `--radius-control` (9px).

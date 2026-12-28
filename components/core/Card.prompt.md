@@ -1,10 +1,9 @@
-The base rounded surface for grouping content. Bordered by default; `elevated` for a floating feel.
+The base surface for grouping content. Bordered by default.
 
 ```jsx
-<Card>
-  <h3>Rebrand completo</h3>
-  <p>Do primeiro rascunho ao lançamento.</p>
+<Card as="article" icon={<Palette />} title="Branding">
+  <p>Logo, cores, tipografia, tom de voz e guia de uso.</p>
 </Card>
 ```
 
-Atrida cards lean on a 1px `--border` rather than heavy shadows. Radius is `--radius-lg` (16px). Use `elevated` sparingly for menus/popovers.
+Options: `elevated` (menus and popovers, sparingly), `featured` (one per group), `icon`, `title`, `footer`. Corners use `--radius-surface` (9px). For pricing use `PlanCard`.

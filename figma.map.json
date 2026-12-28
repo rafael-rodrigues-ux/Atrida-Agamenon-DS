@@ -1,0 +1,112 @@
+{
+  "$description": "Ligacao entre este repositorio e o arquivo do Figma. Atualizar quando um componente for criado, renomeado ou removido.",
+  "fileKey": "bmZI0h6DGTQoDq9377edg9",
+  "fileUrl": "https://www.figma.com/design/bmZI0h6DGTQoDq9377edg9/Agamenon-DS",
+  "variables": {
+    "source": "tokens.json",
+    "rule": "O campo WEB code syntax de cada variavel contem o nome CSS, como var(--primary).",
+    "collections": {
+      "Primitives": {
+        "id": "VariableCollectionId:3:2",
+        "tokens": "primitives",
+        "modes": {
+          "Value": "3:0"
+        }
+      },
+      "Color": {
+        "id": "VariableCollectionId:3:55",
+        "tokens": "color",
+        "modes": {
+          "Light": "3:1",
+          "Dark": "30:0"
+        }
+      },
+      "Spacing": {
+        "id": "VariableCollectionId:3:73",
+        "tokens": "space",
+        "modes": {
+          "Value": "3:2"
+        }
+      },
+      "Radius": {
+        "id": "VariableCollectionId:3:84",
+        "tokens": "radius",
+        "modes": {
+          "Value": "3:3"
+        }
+      }
+    }
+  },
+  "components": {
+    "Button": {
+      "page": "Button",
+      "node": "3:552",
+      "url": "https://www.figma.com/design/bmZI0h6DGTQoDq9377edg9/Agamenon-DS?node-id=3-552",
+      "source": "components/core/Button.jsx",
+      "css": "ag-btn"
+    },
+    "Badge": {
+      "page": "Badge",
+      "node": "3:594",
+      "url": "https://www.figma.com/design/bmZI0h6DGTQoDq9377edg9/Agamenon-DS?node-id=3-594",
+      "source": "components/core/Badge.jsx",
+      "css": "ag-badge"
+    },
+    "Card": {
+      "page": "Card",
+      "node": "3:602",
+      "url": "https://www.figma.com/design/bmZI0h6DGTQoDq9377edg9/Agamenon-DS?node-id=3-602",
+      "source": "components/core/Card.jsx",
+      "css": "ag-card"
+    },
+    "Input": {
+      "page": "Input",
+      "node": "3:621",
+      "url": "https://www.figma.com/design/bmZI0h6DGTQoDq9377edg9/Agamenon-DS?node-id=3-621",
+      "source": "components/core/Input.jsx",
+      "css": "ag-field"
+    },
+    "Switch": {
+      "page": "Switch",
+      "node": "3:631",
+      "url": "https://www.figma.com/design/bmZI0h6DGTQoDq9377edg9/Agamenon-DS?node-id=3-631",
+      "source": "components/core/Switch.jsx",
+      "css": "ag-switch"
+    },
+    "Tag": {
+      "page": "Tag",
+      "node": "3:639",
+      "url": "https://www.figma.com/design/bmZI0h6DGTQoDq9377edg9/Agamenon-DS?node-id=3-639",
+      "source": "components/core/Tag.jsx",
+      "css": "ag-tag"
+    },
+    "CheckList": {
+      "page": "CheckList",
+      "node": "32:9",
+      "url": "https://www.figma.com/design/bmZI0h6DGTQoDq9377edg9/Agamenon-DS?node-id=32-9",
+      "source": "components/patterns/CheckList.jsx",
+      "css": "ag-check-list"
+    },
+    "Accordion": {
+      "page": "Accordion",
+      "node": "32:54",
+      "url": "https://www.figma.com/design/bmZI0h6DGTQoDq9377edg9/Agamenon-DS?node-id=32-54",
+      "source": "components/patterns/Accordion.jsx",
+      "css": "ag-accordion"
+    },
+    "ComparisonTable": {
+      "page": "ComparisonTable",
+      "node": "32:97",
+      "url": "https://www.figma.com/design/bmZI0h6DGTQoDq9377edg9/Agamenon-DS?node-id=32-97",
+      "source": "components/patterns/ComparisonTable.jsx",
+      "css": "ag-table"
+    },
+    "PlanCard": {
+      "page": "PlanCard",
+      "node": "32:264",
+      "url": "https://www.figma.com/design/bmZI0h6DGTQoDq9377edg9/Agamenon-DS?node-id=32-264",
+      "source": "components/patterns/PlanCard.jsx",
+      "css": "ag-plan"
+    }
+  }
+}

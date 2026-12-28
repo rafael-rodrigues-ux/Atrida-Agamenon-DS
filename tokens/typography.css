@@ -5,7 +5,7 @@
 
 :root {
   /* Families */
-  --font-sans: "Hanken Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif;
+  /* --font-sans comes from tokens.json (compiled to tokens.css). */
   --font-display: var(--font-sans);
 
   /* Weights */

@@ -1,5 +1,8 @@
-/* Atrida Design System — global entry point.
+/* Agamenon DS: global entry point.
    Consumers link THIS file. Keep it as @import lines only. */
 @import "./tokens/typography.css";
+@import "./tokens.css";
 @import "./tokens/colors.css";
 @import "./tokens/effects.css";
+@import "./tokens/text-styles.css";
+@import "./components/components.css";

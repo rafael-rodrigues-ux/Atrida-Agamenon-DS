@@ -1,7 +1,12 @@
-A pill-shaped action button — use for primary and secondary actions across Atrida surfaces.
+Action button. Use `href` for navigation and `onClick` for actions.
 
 ```jsx
-<Button variant="primary" size="md" onClick={submit}>Começar projeto</Button>
+<Button href="/diagnostico/">Pedir diagnóstico gratuito</Button>
+<Button variant="secondary" onClick={open}>Falar sobre o meu caso</Button>
 ```
 
-Variants: `primary` (magenta fill, white text — the default CTA), `secondary` (bordered, neutral), `ghost` (text-only, magenta link color). Sizes `sm | md | lg`. Supports `disabled` and `block` (full-width). Hover darkens ~6%; press scales to 0.97.
+```html
+<a class="ag-btn ag-btn--primary" href="/diagnostico/">Pedir diagnóstico gratuito</a>
+```
+
+Variants: `primary` (magenta fill), `secondary` (outline), `ghost` (text only), `inverse` (dark fill, for magenta areas). Sizes `sm | md | lg`. Supports `disabled` and `block`. Corners use `--radius-control` (9px).

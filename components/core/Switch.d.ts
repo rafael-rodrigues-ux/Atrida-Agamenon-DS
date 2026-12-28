@@ -1,11 +1,10 @@
 import * as React from "react";
 
-/** Binary on/off toggle. */
-export interface SwitchProps {
+/** Binary on/off toggle. Pass `aria-label` or `aria-labelledby`. */
+export interface SwitchProps extends Omit<React.ButtonHTMLAttributes<HTMLButtonElement>, "onChange" | "onClick"> {
   checked?: boolean;
   onChange?: (next: boolean) => void;
   disabled?: boolean;
-  style?: React.CSSProperties;
 }
 
 export function Switch(props: SwitchProps): JSX.Element;

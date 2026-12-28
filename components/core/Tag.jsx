@@ -1,49 +1,21 @@
 import React from "react";
+import { cx } from "./cx.js";
 
-/** Removable chip / filter tag. Renders an × when `onRemove` is provided. */
-export function Tag({ children, onRemove, style, ...rest }) {
+const Cross = () => (
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <path d="M18 6 6 18" /><path d="m6 6 12 12" />
+  </svg>
+);
+
+/** Chip. `onRemove` adds a remove button; `excluded` marks something as not included. */
+export function Tag({ children, excluded = false, onRemove, removeLabel = "Remover", className, ...rest }) {
+  const removable = Boolean(onRemove) && !excluded;
   return (
-    <span
-      style={{
-        fontFamily: "var(--font-sans)",
-        fontSize: "13px",
-        fontWeight: 500,
-        color: "var(--text)",
-        background: "var(--surface)",
-        border: "1px solid var(--border)",
-        padding: "6px 6px 6px 12px",
-        borderRadius: "var(--radius-pill)",
-        display: "inline-flex",
-        alignItems: "center",
-        gap: "6px",
-        lineHeight: 1,
-        ...style,
-      }}
-      {...rest}
-    >
+    <span {...rest} className={cx("ag-tag", excluded && "ag-tag--excluded", removable && "ag-tag--removable", className)}>
+      {excluded && <span className="ag-tag__mark"><Cross /></span>}
       {children}
-      {onRemove && (
-        <button
-          type="button"
-          onClick={onRemove}
-          aria-label="Remove"
-          style={{
-            all: "unset",
-            cursor: "pointer",
-            width: "18px",
-            height: "18px",
-            borderRadius: "var(--radius-pill)",
-            display: "inline-flex",
-            alignItems: "center",
-            justifyContent: "center",
-            color: "var(--text-subtle)",
-            fontSize: "14px",
-          }}
-          onMouseEnter={(e) => { e.currentTarget.style.background = "var(--neutral-200)"; e.currentTarget.style.color = "var(--text)"; }}
-          onMouseLeave={(e) => { e.currentTarget.style.background = "transparent"; e.currentTarget.style.color = "var(--text-subtle)"; }}
-        >
-          ×
-        </button>
+      {removable && (
+        <button type="button" className="ag-tag__remove" onClick={onRemove} aria-label={removeLabel}><Cross /></button>
       )}
     </span>
   );

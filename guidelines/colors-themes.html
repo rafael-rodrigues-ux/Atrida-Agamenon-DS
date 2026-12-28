@@ -1,0 +1,25 @@
+<!-- @dsCard group="Colors" viewport="700x330" name="Themes" subtitle="Semantic tokens in light and dark" -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../styles.css">
+<style>
+  body { margin: 0; font-family: var(--font-sans); display: grid; grid-template-columns: 1fr 1fr; }
+  .t { background: var(--background); color: var(--text); padding: 20px; }
+  .g { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 12px; }
+  .s { height: 48px; border-radius: var(--radius-surface); border: 1px solid var(--border-strong); }
+  .n { font-size: 11px; color: var(--text-muted); margin-top: 4px; }
+</style>
+</head>
+<body>
+  <div class="t" data-theme="light"><strong>Light</strong><div class="g"></div></div>
+  <div class="t" data-theme="dark"><strong>Dark</strong><div class="g"></div></div>
+  <script>
+    const names = ['background','surface','card','border','text','text-muted','link','focus','primary-soft','success-soft','warning-soft','danger-soft'];
+    document.querySelectorAll('.g').forEach((g) => {
+      g.innerHTML = names.map((n) => `<div><div class="s" style="background:var(--${n})"></div><div class="n">${n}</div></div>`).join('');
+    });
+  </script>
+</body>
+</html>
